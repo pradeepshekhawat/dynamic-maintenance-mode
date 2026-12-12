@@ -12,7 +12,11 @@ Maintenance and coming soon mode with scheduling, access rules, a page designer,
 
 == Description ==
 
-Dynamic Maintenance Mode shows visitors a clean maintenance page while you work on your site. You decide who sees it, where, and when, and you keep full access yourself.
+Dynamic Maintenance Mode shows visitors a clean maintenance page, coming soon page or under construction page while you work on your site. You decide who sees it, where, and when, and you keep full access yourself.
+
+Turn it on with one click, or schedule it and let it start and end on its own. Add a countdown and an email signup form, match the page to your brand, and let clients in with a secret link. If a fatal error breaks a page, visitors can see your maintenance page instead of the WordPress error screen.
+
+All features are included and there is nothing to sign up for.
 
 **Control when**
 
@@ -65,6 +69,8 @@ Dynamic Maintenance Mode shows visitors a clean maintenance page while you work 
 **For developers**
 
 Filters: `dmmrd_can_bypass`, `dmmrd_show_maintenance`, `dmmrd_view`, `dmmrd_template`, `dmmrd_buffer_output` (return false to stop front-end output buffering used by the error page). Actions: `dmmrd_state_changed`, `dmmrd_purge_caches`, `dmmrd_subscriber_added`. Copy `templates/maintenance.php` to `your-theme/dmmrd/maintenance.php` to override the page markup.
+
+The code is on [GitHub](https://github.com/pradeepshekhawat/dynamic-maintenance-mode). Bug reports and ideas are welcome there or in the support forum.
 
 == Installation ==
 
@@ -123,14 +129,14 @@ Yes. All dates and times use the timezone in Settings > General.
 
 == Screenshots ==
 
-1. Settings panel overview
-2. Enable/Disable maintenance mode
-3. User role selection
-4. Custom page selection
-5. Scheduling settings
-6. Recurring schedule (everyday/weekend/custom)
-7. Activity logs screen
-8. Maintenance page frontend preview
+1. Maintenance page with countdown, email signup and social links (centered card layout)
+2. Coming soon page in the split screen layout
+3. Minimal layout with a dark gradient background
+4. General settings: turn maintenance on and choose who sees it and where
+5. Recurring schedule on chosen days of the week
+6. Page designer with three layouts
+7. Choose what visitors see when a fatal error happens
+8. Email signup form settings
 
 == Changelog ==
 

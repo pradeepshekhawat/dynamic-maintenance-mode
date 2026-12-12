@@ -103,6 +103,10 @@ See [readme.txt](readme.txt) for the full changelog.
 
 Bug reports and ideas are welcome in [Issues](https://github.com/pradeepshekhawat/dynamic-maintenance-mode/issues). For help using the plugin, use the [support forum](https://wordpress.org/support/plugin/dynamic-maintenance-mode/).
 
+## License
+
+[GPLv2 or later](LICENSE), the same license as WordPress.
+
 ## Authors
 
 - **Pradeep Shekhawat**: [WordPress.org profile](https://profiles.wordpress.org/pradeepshekhawat/) · [GitHub](https://github.com/pradeepshekhawat)
