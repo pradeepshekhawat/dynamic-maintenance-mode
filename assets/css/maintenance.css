@@ -1,0 +1,486 @@
+/* Dynamic Maintenance Mode: maintenance page. Colours come from CSS custom properties set in the page. */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body.dmmrd {
+	margin: 0;
+	padding: 0;
+}
+
+body.dmmrd {
+	min-height: 100vh;
+	display: flex;
+	flex-direction: column;
+	font-family: var(--dmmrd-font);
+	font-size: 16px;
+	line-height: 1.65;
+	color: var(--dmmrd-text);
+	background: var(--dmmrd-bg);
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+body.dmmrd-bg-gradient {
+	background: linear-gradient(135deg, var(--dmmrd-bg) 0%, var(--dmmrd-bg2) 100%) fixed;
+}
+
+body.dmmrd-bg-image {
+	background-color: var(--dmmrd-bg);
+	background-size: cover;
+	background-position: center;
+	background-attachment: fixed;
+}
+
+.dmmrd-overlay {
+	position: fixed;
+	inset: 0;
+	background: #000;
+	opacity: var(--dmmrd-overlay);
+	pointer-events: none;
+	z-index: 0;
+}
+
+.dmmrd-preview-bar {
+	position: sticky;
+	top: 0;
+	z-index: 10;
+	padding: 8px 16px;
+	background: #1d2327;
+	color: #fff;
+	font: 600 13px/1.4 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+	text-align: center;
+}
+
+.dmmrd-wrap {
+	position: relative;
+	z-index: 1;
+	flex: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	padding: 48px 20px 16px;
+}
+
+/* Card */
+.dmmrd-card {
+	width: 100%;
+	max-width: 640px;
+	padding: 48px 44px;
+	background: var(--dmmrd-card);
+	border-radius: 18px;
+	box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06), 0 16px 48px rgba(16, 24, 40, 0.14);
+	text-align: center;
+}
+
+.dmmrd-logo {
+	margin: 0 0 28px;
+}
+
+.dmmrd-logo img {
+	display: inline-block;
+	max-width: min(var(--dmmrd-logo-w), 100%);
+	height: auto;
+}
+
+.dmmrd-icon {
+	display: block;
+	width: 56px;
+	height: 56px;
+	margin: 0 auto 20px;
+	color: var(--dmmrd-accent);
+}
+
+.dmmrd-image {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin: 0 auto 28px;
+	border-radius: 12px;
+}
+
+.dmmrd-heading {
+	margin: 0 0 14px;
+	color: var(--dmmrd-heading);
+	font-size: clamp(1.75rem, 4vw, 2.5rem);
+	font-weight: 700;
+	line-height: 1.2;
+	letter-spacing: -0.015em;
+}
+
+.dmmrd-message {
+	font-size: 1.0625rem;
+}
+
+.dmmrd-message > :first-child {
+	margin-top: 0;
+}
+
+.dmmrd-message > :last-child {
+	margin-bottom: 0;
+}
+
+.dmmrd-message p {
+	margin: 0 0 1em;
+}
+
+.dmmrd-message h1,
+.dmmrd-message h2,
+.dmmrd-message h3,
+.dmmrd-message h4 {
+	color: var(--dmmrd-heading);
+	line-height: 1.25;
+}
+
+.dmmrd-message a {
+	color: var(--dmmrd-accent);
+}
+
+.dmmrd-message img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Countdown */
+.dmmrd-countdown {
+	margin: 32px 0 0;
+}
+
+.dmmrd-countdown-label {
+	margin: 0 0 12px;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.75;
+}
+
+.dmmrd-countdown-date {
+	margin: 0;
+	font-weight: 600;
+	color: var(--dmmrd-heading);
+}
+
+.dmmrd-countdown-units {
+	display: none;
+	justify-content: center;
+	gap: 12px;
+}
+
+.dmmrd-countdown.is-ready .dmmrd-countdown-units {
+	display: flex;
+}
+
+.dmmrd-countdown.is-ready .dmmrd-countdown-date {
+	display: none;
+}
+
+.dmmrd-unit {
+	min-width: 76px;
+	padding: 12px 8px 10px;
+	border-radius: 12px;
+	background: rgba(0, 0, 0, 0.04);
+	background: color-mix(in srgb, var(--dmmrd-accent) 10%, transparent);
+}
+
+.dmmrd-unit b {
+	display: block;
+	color: var(--dmmrd-accent);
+	font-size: 1.875rem;
+	font-weight: 700;
+	line-height: 1.1;
+	font-variant-numeric: tabular-nums;
+}
+
+.dmmrd-unit small {
+	font-size: 0.6875rem;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	opacity: 0.7;
+}
+
+/* Signup */
+.dmmrd-signup {
+	position: relative;
+	max-width: 440px;
+	margin: 32px auto 0;
+}
+
+.dmmrd-signup-title {
+	margin: 0 0 10px;
+	color: var(--dmmrd-heading);
+	font-weight: 600;
+}
+
+.dmmrd-signup-row {
+	display: flex;
+	gap: 8px;
+}
+
+.dmmrd-signup input[type="email"] {
+	flex: 1;
+	min-width: 0;
+	padding: 12px 14px;
+	border: 1px solid rgba(0, 0, 0, 0.18);
+	border-radius: 10px;
+	background: #fff;
+	color: #1d2327;
+	font: inherit;
+}
+
+.dmmrd-signup button {
+	padding: 12px 20px;
+	border: 0;
+	border-radius: 10px;
+	background: var(--dmmrd-accent);
+	color: var(--dmmrd-accent-text);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+	transition: filter 0.15s ease;
+}
+
+.dmmrd-signup button:hover {
+	filter: brightness(1.08);
+}
+
+.dmmrd-signup button:disabled {
+	opacity: 0.6;
+	cursor: wait;
+}
+
+.dmmrd-signup input:focus-visible,
+.dmmrd-signup button:focus-visible,
+.dmmrd-social a:focus-visible {
+	outline: 2px solid var(--dmmrd-accent);
+	outline-offset: 2px;
+}
+
+.dmmrd-consent {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	margin: 10px 0 0;
+	font-size: 0.8125rem;
+	text-align: left;
+	opacity: 0.85;
+}
+
+.dmmrd-consent input {
+	margin-top: 3px;
+}
+
+.dmmrd-signup-msg {
+	min-height: 1.4em;
+	margin: 10px 0 0;
+	font-size: 0.875rem;
+}
+
+.dmmrd-signup-msg.is-success {
+	color: #008a20;
+	font-weight: 600;
+}
+
+.dmmrd-signup-msg.is-error {
+	color: #d63638;
+}
+
+.dmmrd-signup.is-done .dmmrd-signup-row,
+.dmmrd-signup.is-done .dmmrd-consent {
+	display: none;
+}
+
+.dmmrd-hp {
+	position: absolute !important;
+	left: -9999px;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+}
+
+.dmmrd-sr-only {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Social links */
+.dmmrd-social {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+	margin: 32px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.dmmrd-social a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 42px;
+	height: 42px;
+	border-radius: 50%;
+	background: rgba(0, 0, 0, 0.05);
+	background: color-mix(in srgb, var(--dmmrd-accent) 10%, transparent);
+	color: var(--dmmrd-accent);
+	text-decoration: none;
+	transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dmmrd-social a:hover {
+	background: var(--dmmrd-accent);
+	color: var(--dmmrd-accent-text);
+}
+
+.dmmrd-social .dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 20px;
+}
+
+.dmmrd-footer {
+	position: relative;
+	z-index: 1;
+	padding: 16px 20px 24px;
+	font-size: 0.8125rem;
+	text-align: center;
+	opacity: 0.7;
+}
+
+body.dmmrd-bg-image .dmmrd-footer {
+	color: #fff;
+	opacity: 0.85;
+}
+
+/* Layout: split */
+.dmmrd-layout-split .dmmrd-card {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	max-width: 980px;
+	padding: 0;
+	overflow: hidden;
+	text-align: left;
+}
+
+.dmmrd-layout-split .dmmrd-media {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 440px;
+	background: var(--dmmrd-accent);
+	color: var(--dmmrd-accent-text);
+}
+
+.dmmrd-layout-split .dmmrd-media img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.dmmrd-layout-split .dmmrd-icon-large {
+	width: 120px;
+	height: 120px;
+	margin: 0;
+	color: inherit;
+	opacity: 0.9;
+}
+
+.dmmrd-layout-split .dmmrd-body {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	padding: 56px 48px;
+}
+
+.dmmrd-layout-split .dmmrd-countdown-units,
+.dmmrd-layout-split .dmmrd-social {
+	justify-content: flex-start;
+}
+
+.dmmrd-layout-split .dmmrd-signup {
+	margin-left: 0;
+}
+
+/* Layout: minimal */
+.dmmrd-layout-minimal .dmmrd-card {
+	max-width: 760px;
+	padding: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+.dmmrd-layout-minimal .dmmrd-heading {
+	font-size: clamp(2.25rem, 6vw, 3.75rem);
+}
+
+.dmmrd-layout-minimal .dmmrd-message {
+	font-size: 1.1875rem;
+}
+
+body.dmmrd-bg-image.dmmrd-layout-minimal {
+	--dmmrd-text: #f0f0f1;
+	--dmmrd-heading: #fff;
+}
+
+@media (max-width: 782px) {
+	.dmmrd-layout-split .dmmrd-card {
+		grid-template-columns: 1fr;
+	}
+
+	.dmmrd-layout-split .dmmrd-media {
+		min-height: 200px;
+		max-height: 280px;
+	}
+
+	.dmmrd-layout-split .dmmrd-body {
+		padding: 36px 24px;
+	}
+}
+
+@media (max-width: 600px) {
+	.dmmrd-wrap {
+		padding: 24px 16px 8px;
+	}
+
+	.dmmrd-card {
+		padding: 36px 22px;
+		border-radius: 14px;
+	}
+
+	.dmmrd-countdown-units {
+		gap: 8px;
+	}
+
+	.dmmrd-unit {
+		flex: 1;
+		min-width: 0;
+	}
+
+	.dmmrd-unit b {
+		font-size: 1.5rem;
+	}
+
+	.dmmrd-signup-row {
+		flex-direction: column;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		transition: none !important;
+	}
+}
