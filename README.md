@@ -4,6 +4,7 @@
 
 **A WordPress maintenance and coming soon page with scheduling, access rules, a page designer and fatal error protection.**
 
+[![CI](https://github.com/pradeepshekhawat/dynamic-maintenance-mode/actions/workflows/ci.yml/badge.svg)](https://github.com/pradeepshekhawat/dynamic-maintenance-mode/actions/workflows/ci.yml)
 [![Version on WordPress.org](https://img.shields.io/wordpress/plugin/v/dynamic-maintenance-mode?label=version&color=2271b1)](https://wordpress.org/plugins/dynamic-maintenance-mode/)
 [![Tested WordPress version](https://img.shields.io/wordpress/plugin/tested/dynamic-maintenance-mode?color=2271b1)](https://wordpress.org/plugins/dynamic-maintenance-mode/)
 [![Required PHP version](https://img.shields.io/wordpress/plugin/required-php/dynamic-maintenance-mode?color=2271b1)](https://wordpress.org/plugins/dynamic-maintenance-mode/)
@@ -97,7 +98,7 @@ To change the page markup, copy `templates/maintenance.php` to `your-theme/dmmrd
 
 ## Changelog
 
-See [readme.txt](readme.txt) for the full changelog.
+See [CHANGELOG.md](CHANGELOG.md) for every release.
 
 ## Contributing
 
