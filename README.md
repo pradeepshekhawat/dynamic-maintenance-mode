@@ -102,7 +102,7 @@ See [CHANGELOG.md](CHANGELOG.md) for every release.
 
 ## Contributing
 
-Bug reports and ideas are welcome in [Issues](https://github.com/pradeepshekhawat/dynamic-maintenance-mode/issues). For help using the plugin, use the [support forum](https://wordpress.org/support/plugin/dynamic-maintenance-mode/).
+Bug reports and ideas are welcome in [Issues](https://github.com/pradeepshekhawat/dynamic-maintenance-mode/issues). For help using the plugin, use the [support forum](https://wordpress.org/support/plugin/dynamic-maintenance-mode/). To send a change, read the [contributing guide](.github/CONTRIBUTING.md).
 
 ## License
 
